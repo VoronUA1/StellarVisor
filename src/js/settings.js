@@ -414,7 +414,7 @@ O.addEventListener('click', e => {
   if (a === 'recent') { R.save('sr.recent', []); R.save('sr.pos', {}); if (R.onSetting) R.onSetting('recent'); toast(t('Recent files cleared'), { sound: 'delete' }); return; }
   if (a === 'reset') {
     Object.assign(S, DEF); R.saveSettings(); apply(); if (R.onSetting) R.onSetting('reset');
-    ['sr.sheet', 'sr.paged', 'sr.out2', 'sr.zoom', 'sr.exView', 'sr.sort', 'sr.sidew', 'sr.sideOff'].forEach(k => { try { localStorage.removeItem(k); } catch {} });
+    ['sr.sheet', 'sr.sheetCode', 'sr.paged', 'sr.out2', 'sr.zoom', 'sr.exView', 'sr.sort', 'sr.sidew', 'sr.sideOff'].forEach(k => { try { localStorage.removeItem(k); } catch {} });
     if (R.reader) R.reader.reset();
     repaint(); toast(t('Settings reset'), { sound: 'undo' }); return;
   }

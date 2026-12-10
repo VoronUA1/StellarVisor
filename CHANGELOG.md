@@ -3,6 +3,13 @@
 All notable changes to StellarVisor. Versions follow [Semantic Versioning](https://semver.org): small fixes are
 patches (1.0.x), new things and medium changes are minor versions (1.x.0), and a big step is a major version (2.0.0).
 
+## [Unreleased]
+
+### Changed
+- Code looks like an editor, not a sheet of paper: the whole width and height, a tab with the file's name and language,
+  and line numbers that stay in place while you scroll sideways.
+- Code keeps its own sheet colour, Night unless you choose another; your other documents keep theirs.
+
 ## [2.2.0] - 2026-12-05
 
 Twelve new viewers and almost two hundred more kinds of file (43 viewers, more than 350 kinds): Excel and LibreOffice

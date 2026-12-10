@@ -1308,7 +1308,7 @@ enter.store = () => { markSnav(true); heroResume(); placeInd($('#stOrigin'), tru
    table; an image. The tools float above; the outline sits outside the sheet. zoom: the reader's; fit: the window's. */
 const ZOOMS = [.5, .67, .8, .9, 1, 1.1, 1.25, 1.5, 1.75, 2];
 const md = { doc: null, mode: 'read', dirty: false, toc: [], stats: [], words: 0, out: R.load('sr.out2', false),
-  zoom: R.load('sr.zoom', 1), paper: R.load('sr.sheet', 'paper'), paged: R.load('sr.paged', false), fit: true, ez: 1 };
+  zoom: R.load('sr.zoom', 1), paper: R.load('sr.sheet', 'paper'), paperDoc: R.load('sr.sheet', 'paper'), paperCode: R.load('sr.sheetCode', 'night'), paged: R.load('sr.paged', false), fit: true, ez: 1 };
 const drafts = new Map();  /* unsaved changes of documents you moved away from, by path */
 const docKey = d => d && (d.node ? d.node.id : d.key);
 const mdBody = $('#mdBody'), mdScroll = $('#mdScroll'), mdSrc = $('#mdSrc'), srcPg = $('#srcPg'), mdDoc = $('#mdDoc'), desk = $('#desk'), dtools = $('#dtools'), fInfo = $('#fInfo');
@@ -1392,6 +1392,9 @@ function officeXml(d, k) {
 function syncTools() {
   const k = md.doc ? md.doc.kind : 'md';
   dtools.dataset.kind = k; mdDoc.dataset.kind = k; document.body.dataset.kind = k;
+  /* code keeps its own sheet colour (Night unless you chose another), the other documents theirs */
+  const pk = k === 'code' ? md.paperCode : md.paperDoc;
+  if (pk !== md.paper) { md.paper = pk; desk.dataset.paper = pk; mdDoc.dataset.paper = pk; }
   $$('[data-k]', dtools).forEach(el => { el.hidden = !el.dataset.k.split(' ').includes(k); });
   /* a player that edits (tags, a trimmed copy) has Read / Edit and Save; one that only plays has neither */
   if (isMedia(k)) { const ed = CAN_EDIT(k); $('#modeSeg').hidden = !ed; $('#tbSave').hidden = !ed; }
@@ -1809,7 +1812,8 @@ function renderCode(src, lang, note = '') {
   const lines = lang && text.length < 3e6 ? R.md.highlightLines(text, lang) : text.split('\n').map(esc);
   const nums = Array.from({ length: lines.length }, (_, i) => i + 1).join('\n');
   mdBody.className = 'pages';
-  mdBody.innerHTML = `<div class="pg md-body wide code-pg">${note}<div class="cv"><pre class="ln" aria-hidden="true">${nums}</pre><pre class="cc"><code>${lines.join('\n')}</code></pre></div>${cut ? `<p class="cv-cut">${t('Showing the first {n} of {total} lines.', { n: R.num(CODE_MAX), total: R.num(all.length) })}</p>` : ''}</div>`;
+  const tab = md.doc && md.doc.kind === 'code' ? `<div class="cv-bar" aria-hidden="true"><span class="cv-tab">${ic('code')}<b>${esc(md.doc.name)}</b></span><small>${esc(R.md.langName(lang) || t('Text'))} · ${R.num(all.length)} ${all.length === 1 ? t('line') : t('lines')}</small></div>` : '';
+  mdBody.innerHTML = `<div class="pg md-body wide code-pg">${tab}${note}<div class="cv"><pre class="ln" aria-hidden="true">${nums}</pre><pre class="cc"><code>${lines.join('\n')}</code></pre></div>${cut ? `<p class="cv-cut">${t('Showing the first {n} of {total} lines.', { n: R.num(CODE_MAX), total: R.num(all.length) })}</p>` : ''}</div>`;
   const lname = R.md.langName(lang) || t('Text'), size = R.bytes(utf8Len(src));
   md.stats = [[R.num(all.length), all.length === 1 ? t('line') : t('lines')], [lname, t('language'), lname], [size, t('size'), size]];
 }
@@ -2953,7 +2957,8 @@ function toggleOut() {
   setTimeout(() => { fitZoom(); spy(); }, 460);
 }
 function setPaper(p) {
-  if (p === md.paper) return; md.paper = p; R.save('sr.sheet', p); desk.dataset.paper = p; mdDoc.dataset.paper = p; syncTools(); sound('tab_switch');
+  if (p === md.paper) return; md.paper = p; desk.dataset.paper = p;
+  if (md.doc && md.doc.kind === 'code') { md.paperCode = p; R.save('sr.sheetCode', p); } else { md.paperDoc = p; R.save('sr.sheet', p); } mdDoc.dataset.paper = p; syncTools(); sound('tab_switch');
   anim(mdBody.hidden ? srcPg : mdBody, [{ opacity: .4 }, { opacity: 1 }], { d: 360, e: EASE.out, clear: true });
 }
 function togglePages() {
@@ -3055,7 +3060,7 @@ function clearHits() {
   parents.forEach(p => p.normalize());
   hits = []; hitI = -1;
 }
-const FIND_SKIP = '.cb-lang, .pn, .ln, .tb, .lg-l > i, .rn, svg, style, script, template, .mmd-bar, .mmd:not(.show-src) > .mmd-code, .mmd.show-src > .mmd-view';
+const FIND_SKIP = '.cv-bar, .cb-lang, .pn, .ln, .tb, .lg-l > i, .rn, svg, style, script, template, .mmd-bar, .mmd:not(.show-src) > .mmd-code, .mmd.show-src > .mmd-view';
 /* the source is searched while text is edited; a Word document being edited is searched on its sheet */
 const srcFind = () => md.mode === 'edit' && md.doc && md.doc.kind !== 'docx' && md.doc.kind !== 'pdf' && !VIEWS[md.doc.kind];
 /* keep: the page was drawn again (a sort, a filter, typing): the same match stays the current one and nothing scrolls */
@@ -3486,7 +3491,7 @@ $('#gearBtn').addEventListener('click', () => R.openSettings());
 R.reader = {
   get: () => ({ paper: md.paper, paged: md.paged, out: md.out }),
   set: (k, v) => { if (k === 'paper') setPaper(v); else if (k === 'paged' && v !== md.paged) togglePages(); else if (k === 'out' && v !== md.out) toggleOut(); },
-  reset: () => { setPaper('paper'); if (md.paged) togglePages(); if (md.out) toggleOut(); setZoom(1); },
+  reset: () => { md.paperCode = 'night'; md.paperDoc = 'paper'; setPaper(md.doc && md.doc.kind === 'code' ? 'night' : 'paper'); if (md.paged) togglePages(); if (md.out) toggleOut(); setZoom(1); },
   /* a new file next to the open document, never the document itself (js/diagram.js's image export) */
   saveCopy: (bytes, name, filter, mime) => md.doc ? saveCopy(md.doc, bytes, name, filter, mime) : Promise.resolve(null),
   /* the open document drawn again, if it is still this one (js/raster.js's other pages) */
