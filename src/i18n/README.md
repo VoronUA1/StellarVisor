@@ -1,7 +1,7 @@
 # Translations
 
 StellarVisor is written in English and translated into Spanish (`es`), Portuguese – Brazil (`pt`), Italian (`it`),
-French (`fr`), Simplified Chinese (`zh`), Japanese (`ja`), Russian (`ru`) and Ukrainian (`uk`): the same languages as StellarHub, with
+French (`fr`), Simplified Chinese (`zh`), Japanese (`ja`), Russian (`ru`) and Ukrainian (`uk`): StellarHub's languages plus Ukrainian, with
 the same rules.
 
 ## How it works
