@@ -277,7 +277,7 @@ The design rules are in [DESIGN.md](DESIGN.md) and the product's in [PRODUCT.md]
 - [x] Focus mode
 - [x] Viewer store
 - [x] A left panel that follows the screen: a folder tree in the reader, what is open, pinned folders
-- [x] Eight languages, StellarHub's settings and themes
+- [x] Nine languages, StellarHub's settings and themes
 - [x] Light mode with StellarHub's daylight sky
 - [x] Community viewers: a public catalog, stars and comments on GitHub, checked downloads, a sandbox for each
 - [x] A Windows installer like StellarHub's, file-type icons, sounds that are StellarVisor's own in the volume mixer
