@@ -18,6 +18,7 @@ const LANGS = [
   ['zh', '简体中文', 'Chinese (Simplified)', 'zh-CN'],
   ['ja', '日本語', 'Japanese', 'ja-JP'],
   ['ru', 'Русский', 'Russian', 'ru-RU'],
+  ['uk', 'Українська', 'Ukrainian', 'uk-UA'],
 ];
 /* the dictionary files every language may have (a missing one stays in English) */
 const AREAS = ['common', 'shell', 'home', 'store', 'reader', 'viewers', 'settings', 'guide', 'privacy', 'diagrams', 'media', 'devtools', 'making', 'office', 'kinds', 'datadev', 'documents'];
