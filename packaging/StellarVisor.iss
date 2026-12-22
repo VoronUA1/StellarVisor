@@ -45,8 +45,8 @@
 ; with an all-users install makes a second, per-user copy (Inno Setup reads the previous mode only without them). With
 ; neither, an existing install keeps its mode (UsePreviousPrivileges), so an all-users one upgrades in place; a silent
 ; first install with /SUPPRESSMSGBOXES is for the current user. The app's own updater passes the mode it runs in.
-; The wizard follows the Windows display language (English, Spanish, Portuguese, Italian, French, Chinese, Japanese or
-; Russian); /LANG=spanish (english, portuguese, italian, french, chinesesimplified, japanese, russian) forces one.
+; The wizard follows the Windows display language (English, Spanish, Portuguese, Italian, French, Chinese, Japanese,
+; Russian or Ukrainian); /LANG=spanish (english, portuguese, italian, french, chinesesimplified, japanese, russian, ukrainian) forces one.
 ; Silent installs keep the previous choices, or use the defaults on a first install (StellarVisor is not opened at the
 ; end). They can also set the options:
 ;   /OPTIONS=desktop,run   (the ones listed are turned on, the rest off)
@@ -211,7 +211,105 @@ russian.FinishedHeadingLabel=StellarVisor готов к работе
 russian.FinishedLabelNoIcons=StellarVisor установлен.
 russian.FinishedLabel=StellarVisor установлен. Открыть его можно в любой момент из меню «Пуск», а также открыть в нём любой файл.
 
+ukrainian.WelcomeLabel1=Ласкаво просимо до StellarVisor
+ukrainian.WelcomeLabel2=Буде встановлено [name/ver] на твій ПК.%n%nMarkdown на справжньому аркуші, кольоровий код, JSON у вигляді дерева, CSV як таблиця, PDF, Word, книжки, електронні листи, зображення та багато іншого — усі твої файли в одному зручному й швидкому вікні.
+ukrainian.FinishedHeadingLabel=StellarVisor готовий до роботи
+ukrainian.FinishedLabelNoIcons=StellarVisor встановлено.
+ukrainian.FinishedLabel=StellarVisor встановлено. Ти можеш будь-коли відкрити його з меню «Пуск» або відкрити в ньому файл.
+
 [CustomMessages]
+ukrainian.AppTagline=Дуже легкий програвач і редактор для ваших файлів
+ukrainian.InfoInstalls=Встановлює StellarVisor. Якщо в Windows ще немає Microsoft Edge WebView2 Runtime, його завантажують із сайту Microsoft і також встановлюють.
+ukrainian.InfoRequires=Потрібна 64-розрядна версія Windows 10 (версія 1809) або новіша.
+ukrainian.InfoFree=Безкоштовне програмне забезпечення з відкритим кодом на умовах ліцензії GNU GPL v3. Без реклами, без реєстрації.
+ukrainian.LinkGitHub=StellarVisor на GitHub
+ukrainian.OptionsTitle=Виберіть параметри
+ukrainian.OptionsDesc=Кілька параметрів, які слід вибрати перед встановленням StellarVisor.
+ukrainian.OptDesktop=Додати ярлик на робочий стіл
+ukrainian.OptFiles=Відкрийте ці файли за допомогою StellarVisor
+ukrainian.OptFilesHint=Якщо для певного типу файлів ще не призначено жодного додатка, StellarVisor відкриватиметься за замовчуванням; додатки, які ви вже вибрали, залишаться без змін. StellarVisor відображається у списку «Відкрити за допомогою» для кожного типу файлів.
+ukrainian.OptRun=Після завершення встановлення відкрийте StellarVisor
+ukrainian.RunWebView=Встановлення середовища виконання Microsoft Edge WebView2...
+ukrainian.UninstRemoveData=Також видалити налаштування StellarVisor?%n%nОберіть «Ні», щоб зберегти їх для майбутньої інсталяції.
+ukrainian.TypeMarkdown=Документ у форматі Markdown
+ukrainian.TypeText=Текстовий документ
+ukrainian.TypeLog=Файл журналу
+ukrainian.TypeJson=Дані JSON
+ukrainian.TypeYaml=Дані у форматі YAML
+ukrainian.TypeToml=Дані TOML
+ukrainian.TypeTable=Таблиця (CSV)
+ukrainian.TypeBook=Електронна книга
+ukrainian.TypeMail=Електронне повідомлення
+ukrainian.TypeDatabase=База даних SQLite
+ukrainian.TypeModel=3D-модель
+ukrainian.TypeWord=Документ у форматі Word
+ukrainian.TypePdf=PDF-документ
+ukrainian.TypeZip=Стислий архів
+ukrainian.TypeFont=Шрифт
+ukrainian.TypeImage=Зображення
+ukrainian.TypeXml=XML-документ
+ukrainian.TypeDiagram=Схема русалки
+ukrainian.TypeSubtitles=Субтитри
+ukrainian.TypeCalendar=Календар
+ukrainian.TypeContacts=Контакти (vCard)
+ukrainian.TypeAudio=Аудіофайл
+ukrainian.TypeVideo=Відеофайл
+ukrainian.GroupDocs=Документи
+ukrainian.GroupData=Дані
+ukrainian.GroupMore=ЗМІ та інше
+ukrainian.KindPdf=PDF
+ukrainian.KindWord=Документи Word
+ukrainian.KindMarkdown=Markdown
+ukrainian.KindText=Звичайний текст
+ukrainian.KindBook=Електронні книги
+ukrainian.KindMail=Електронні листи
+ukrainian.KindTable=Таблиці (CSV)
+ukrainian.KindJson=JSON
+ukrainian.KindYaml=YAML
+ukrainian.KindToml=TOML
+ukrainian.KindXml=XML
+ukrainian.KindLog=Журнали
+ukrainian.KindDatabase=Бази даних SQLite
+ukrainian.KindImage=Зображення
+ukrainian.KindFont=Шрифти
+ukrainian.KindModel=3D-моделі
+ukrainian.KindZip=ZIP, 7z, RAR, TAR
+ukrainian.KindDiagram=Діаграми (Русалка)
+ukrainian.KindSubtitles=Субтитри
+ukrainian.KindCalendar=Календарі
+ukrainian.KindContacts=Контакти
+ukrainian.KindAudio=Музика та аудіо
+ukrainian.KindVideo=Відео
+ukrainian.TypePatch=Патч (diff)
+ukrainian.TypeCertificate=Сертифікат
+ukrainian.TypeEvents=Журнал подій Windows
+ukrainian.TypeWebArchive=Веб-архів (MHT)
+ukrainian.KindPatch=Зміни та виправлення
+ukrainian.KindCertificate=Сертифікати
+ukrainian.KindEvents=Журнали подій
+ukrainian.KindWebArchive=Веб-архіви
+ukrainian.TypePhoto=Фотографія (HEIC або RAW)
+ukrainian.TypeGcode=Файл для 3D-друку (G-код)
+ukrainian.KindPhoto=Фотографії (HEIC, RAW)
+ukrainian.KindGcode=3D-друк
+ukrainian.TypeSlides=Презентація
+ukrainian.TypeNotebook=Jupyter Notebook
+ukrainian.TypeBank=Виписка з банківського рахунку
+ukrainian.TypeInvoice=Електронний рахунок-фактура
+ukrainian.KindSlides=Презентації
+ukrainian.KindNotebook=Jupyter-зошити
+ukrainian.KindBank=Виписки з банківських рахунків
+ukrainian.KindInvoice=Електронні рахунки-фактури
+ukrainian.TypeDocument=Документ
+ukrainian.TypeOutlook=Повідомлення в Outlook
+ukrainian.TypeMarkup=Документ з розміткою
+ukrainian.TypeWorkbook=Електронна таблиця
+ukrainian.TypeTranslation=Переклад
+ukrainian.KindDocument=OpenDocument, RTF та старі версії Word
+ukrainian.KindOutlook=Повідомлення та поштові скриньки Outlook
+ukrainian.KindMarkup=reStructuredText, Org, AsciiDoc, LaTeX
+ukrainian.KindWorkbook=Таблиці Excel та LibreOffice
+ukrainian.KindTranslation=Переклади (.po)
 english.AppTagline=A very light reader and editor for your files
 english.InfoInstalls=Installs StellarVisor. If Windows does not have the Microsoft Edge WebView2 Runtime yet, it is downloaded from Microsoft and installed too.
 english.InfoRequires=Requires Windows 10 (version 1809) or later, 64-bit.
