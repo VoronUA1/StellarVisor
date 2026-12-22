@@ -70,7 +70,7 @@ for (const ev of used) if (!files.has(ev) && !files.has(`${ev}_1`) && ev !== 'na
 // translations (src/i18n/README.md): every literal key the code passes to t() / R.t() / R.tc() has its Spanish entry; every
 // language has every key; a translation keeps the key's {placeholders} and HTML tags
 {
-  const I18N = join(src, 'i18n'), LANGS = ['es', 'pt', 'it', 'fr', 'zh', 'ja', 'ru'];
+  const I18N = join(src, 'i18n'), LANGS = ['es', 'pt', 'it', 'fr', 'zh', 'ja', 'ru', 'uk'];
   /* a language's area files merged; a key two areas give different translations would depend on the merge order */
   const dict = lang => {
     const d = {}, from = {};
@@ -110,7 +110,7 @@ for (const ev of used) if (!files.has(ev) && !files.has(`${ev}_1`) && ev !== 'na
 // every message its script asks for ({cm:X}, CustomMessage('X')) exists
 {
   const iss = read('packaging/StellarVisor.iss');
-  const ISS_LANGS = ['english', 'spanish', 'portuguese', 'italian', 'french', 'chinesesimplified', 'japanese', 'russian'];
+  const ISS_LANGS = ['english', 'spanish', 'portuguese', 'italian', 'french', 'chinesesimplified', 'japanese', 'russian', 'ukrainian'];
   const msgs = lang => new Set([...iss.matchAll(new RegExp(`^${lang}\\.(\\w+)=`, 'gm'))].map(m => m[1]));
   const en = msgs('english');
   for (const lang of ISS_LANGS.slice(1)) {
