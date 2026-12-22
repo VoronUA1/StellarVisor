@@ -62,7 +62,7 @@ Short labels stay short (buttons, tabs, chips must fit). Sentence case as in Eng
 
 ## Glossary
 
-| English | es | pt | it | fr | zh | ja | ru | uk |
+| English | es | pt | it | fr | zh | ja | ru |
 |---|---|---|---|---|---|---|---|
 | Home | Inicio | Início | Home | Accueil | 主页 | ホーム | Главная |
 | Viewers (the section and the catalog) | Visores | Visualizadores | Visualizzatori | Visionneuses | 查看器 | ビューアー | Просмотрщики |
@@ -83,6 +83,31 @@ Short labels stay short (buttons, tabs, chips must fit). Sentence case as in Eng
 | Deep space / Star chart | Espacio profundo / Carta estelar | Espaço profundo / Carta celeste | Spazio profondo / Carta celeste | Espace profond / Carte du ciel | 深空 / 星图 | 深宇宙 / 星図 | Глубокий космос / Звёздная карта |
 | Dusk / Dawn | Crepúsculo / Alba | Crepúsculo / Alvorada | Crepuscolo / Alba | Crépuscule / Aube | 黄昏 / 黎明 | 夕暮れ / 夜明け | Сумерки / Рассвет |
 | Eclipse / Zenith | Eclipse / Cénit | Eclipse / Zênite | Eclissi / Zenit | Éclipse / Zénith | 日食 / 天顶 | 日食 / 天頂 | Затмение / Зенит |
+
+
+### Ukrainian glossary
+
+| English | uk |
+|---|---|
+| Home | Головна |
+| Viewers (the section and the catalog) | Переглядачі |
+| a viewer | переглядач |
+| Viewer store | Крамниця переглядачів |
+| Installed (the viewers) | Установлені |
+| Official / Community | Офіційні / Спільнота |
+| Document | Документ |
+| Open (what is open) | Відкриті |
+| Pinned | Закріплені |
+| Places | Місця |
+| Drives | Диски |
+| Read / Edit | Читання / Редагування |
+| sheet (the page a document is on) | аркуш |
+| Focus mode | Режим фокусування |
+| Settings | Налаштування |
+| Saved / Unsaved changes | Збережено / Незбережені зміни |
+| Deep space / Star chart | Далекий космос / Зоряна мапа |
+| Dusk / Dawn | Сутінки / Світанок |
+| Eclipse / Zenith | Затемнення / Зеніт |
 
 Words StellarHub uses in another sense (its dictionaries are the starting point for a new key): "Up" is going up one
 folder here (not upload), "Desktop" the folder (not a desktop computer), "Free" the price (not free space), "To" an
