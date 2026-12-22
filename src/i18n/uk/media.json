@@ -142,7 +142,7 @@
   "Set A: the loop starts here": "Набір А: цикл починається тут",
   "Set B: the loop ends here": "Набір B: цикл закінчується тут",
   "Clear the A-B loop": "Очистити цикл A-B",
-  "Keep {from} – {to} <b>({len})</b>": "Зберегти {від} – {до} <b>({len})</b>",
+  "Keep {from} – {to} <b>({len})</b>": "Зберегти {from} – {to} <b>({len})</b>",
   "Drag across the waveform to choose the part to keep": "Проведіть курсором по графіку сигналу, щоб вибрати ділянку, яку потрібно зберегти",
   "No waveform for a file this big in this format": "Для файлу такого розміру в цьому форматі форма хвилі відсутня",
   "No waveform for this file": "Для цього файлу немає форми сигналу",
