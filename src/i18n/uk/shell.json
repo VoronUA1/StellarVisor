@@ -17,7 +17,7 @@
   "Pictures": "Фотографії",
   "Local disk ({path})": "Локальний диск ({path})",
   "{free} free of {total}": "{free} без {total}",
-  "Data ({path})": "Дані ({шлях})",
+  "Data ({path})": "Дані ({path})",
   "Home folder": "Домашня папка",
   "Removable drive ({path})": "Знімний диск ({path})",
   "Show the panel (Ctrl B)": "Відобразити панель (Ctrl+B)",
