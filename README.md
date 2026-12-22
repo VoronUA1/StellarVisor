@@ -130,7 +130,7 @@ sandbox of its own.
 
 ## 🌍 Languages
 
-English, Español, Português (Brasil), Italiano, Français, 简体中文, 日本語 and Русский: the same eight as StellarHub. It
+English, Español, Português (Brasil), Italiano, Français, 简体中文, 日本語, Русский and Українська: nine languages. It
 follows the Windows language by default and can be changed in *Settings > Language*. Translations live in
 [`src/i18n/`](src/i18n/): one JSON file per language and area (the app reads them merged into one file per language,
 made by `node tools/i18n-bundle.mjs`), with the rules and glossary in its README.
@@ -138,7 +138,7 @@ made by `node tools/i18n-bundle.mjs`), with the rules and glossary in its README
 ## 🚀 Getting started
 
 Download the installer from [Releases](https://github.com/estebanarosemena/StellarVisor/releases/latest):
-`StellarVisor_x.y.z_x64-setup.exe` for Windows (StellarHub's kind of installer, in eight languages: for you only, with
+`StellarVisor_x.y.z_x64-setup.exe` for Windows (StellarHub's kind of installer, in nine languages: for you only, with
 no administrator rights, or for every user; you tick kind by kind which files open with StellarVisor, each with an
 icon of its own (PDF, Word documents and Markdown at first; an app you already chose for a kind is never replaced, and
 StellarVisor is offered under *Open with* for all of them); with PDF ticked, File Explorer shows a PDF's first page as its thumbnail, drawn by
