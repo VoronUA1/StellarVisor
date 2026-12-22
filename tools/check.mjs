@@ -4,7 +4,7 @@
 // - the version is the same in tauri.conf.json, Cargo.toml and the interface (js/core.js R.VERSION);
 // - no hex colours in reader.css outside the token sets (the design system's rule: tokens only);
 // - every sound the code plays is a file in src/sounds;
-// - every sentence is translated, in the interface and in the installer's eight languages.
+// - every sentence is translated, in the interface and in the installer's nine languages.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -106,7 +106,7 @@ for (const ev of used) if (!files.has(ev) && !files.has(`${ev}_1`) && ev !== 'na
   }
 }
 
-// the installer (packaging/StellarVisor.iss): every message it shows has its text in each of its eight languages, and
+// the installer (packaging/StellarVisor.iss): every message it shows has its text in each of its nine languages, and
 // every message its script asks for ({cm:X}, CustomMessage('X')) exists
 {
   const iss = read('packaging/StellarVisor.iss');
