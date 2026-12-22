@@ -1,7 +1,7 @@
 # Translations
 
 StellarVisor is written in English and translated into Spanish (`es`), Portuguese – Brazil (`pt`), Italian (`it`),
-French (`fr`), Simplified Chinese (`zh`), Japanese (`ja`) and Russian (`ru`): the same languages as StellarHub, with
+French (`fr`), Simplified Chinese (`zh`), Japanese (`ja`), Russian (`ru`) and Ukrainian (`uk`): the same languages as StellarHub, with
 the same rules.
 
 ## How it works
@@ -56,12 +56,13 @@ the same rules.
 | zh | 你 | Simplified Chinese, concise; no spaces between Chinese characters, a space between Chinese and Latin text/numbers is fine |
 | ja | (no pronoun; polite form) | Japanese like Windows 11 in Japanese: です/ます in sentences, short noun phrases for labels and buttons; 、 and 。; a space between Japanese and Latin text/numbers |
 | ru | вы | Russian like Windows 11 in Russian: short and human; infinitive or imperative for buttons; counts as «Файлов: {n}»; «ё» where it belongs |
+| uk | ти | Стисла й природна українська для інтерфейсу Windows; інфінітив або наказовий спосіб для кнопок; нормативна українська термінологія |
 
 Short labels stay short (buttons, tabs, chips must fit). Sentence case as in English (no Title Case).
 
 ## Glossary
 
-| English | es | pt | it | fr | zh | ja | ru |
+| English | es | pt | it | fr | zh | ja | ru | uk |
 |---|---|---|---|---|---|---|---|
 | Home | Inicio | Início | Home | Accueil | 主页 | ホーム | Главная |
 | Viewers (the section and the catalog) | Visores | Visualizadores | Visualizzatori | Visionneuses | 查看器 | ビューアー | Просмотрщики |
