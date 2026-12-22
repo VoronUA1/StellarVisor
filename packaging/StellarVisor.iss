@@ -165,6 +165,7 @@ Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 Name: "chinesesimplified"; MessagesFile: "languages\ChineseSimplified.isl"
 Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
+Name: "ukrainian"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 
 [Messages]
 ; no boilerplate about the buttons on the welcome and finish pages
